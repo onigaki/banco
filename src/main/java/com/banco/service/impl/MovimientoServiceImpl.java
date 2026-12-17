@@ -76,7 +76,7 @@ public class MovimientoServiceImpl implements MovimientoService {
         String numeroCuenta = movimiento.getCuenta().getNumeroCuenta();
         Cuenta cuenta = cuentaRepository.findByNumeroCuentaForUpdate(numeroCuenta)
                 .orElseThrow(() -> new ResourceNotFoundException("Cuenta", numeroCuenta));
-        boolean esUltimo = movimientoRepository.findFirstByCuentaIdOrderByFechaDesc(cuenta.getId())
+        boolean esUltimo = movimientoRepository.findFirstByCuentaIdOrderByIdDesc(cuenta.getId())
                 .map(ultimo -> ultimo.getId().equals(movimiento.getId()))
                 .orElse(false);
         if (!esUltimo) {

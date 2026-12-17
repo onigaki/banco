@@ -16,7 +16,8 @@ public interface MovimientoRepository extends JpaRepository<Movimiento, Long> {
 
     List<Movimiento> findByCuentaNumeroCuentaOrderByFechaDescIdDesc(String numeroCuenta);
 
-    Optional<Movimiento> findFirstByCuentaIdOrderByFechaDesc(Long cuentaId);
+    /** Ultimo movimiento registrado, por orden de insercion: la fecha puede venir en el request y no sirve para ordenar. */
+    Optional<Movimiento> findFirstByCuentaIdOrderByIdDesc(Long cuentaId);
 
     /** Movimientos de un cliente en el intervalo [desde, hasta), con la cuenta y el cliente ya cargados. */
     @Query("""
