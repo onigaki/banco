@@ -1,0 +1,55 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    # El enunciado define las rutas como http://{servidor}:{puerto}/api/{metodo}
+    context-path: /api
+
+spring:
+  application:
+    name: banco
+  # Valores por defecto para desarrollo; en otros entornos se sobrescriben con variables de entorno
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/banco}
+    username: ${DB_USERNAME:banco}
+    password: ${DB_PASSWORD:banco}
+  jpa:
+    # Evita consultas perezosas fuera de la transaccion desde la capa web
+    open-in-view: false
+    hibernate:
+      # El esquema lo crea BaseDatos.sql; Hibernate solo valida que coincida con las entidades.
+      ddl-auto: ${JPA_DDL_AUTO:validate}
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    # Omite campos nulos (por ejemplo, 'detalles' en errores sin validacion)
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+---
+# Perfil para ejecutar sin instalar PostgreSQL: base en memoria H2.
+spring:
+  config:
+    activate:
+      on-profile: local
+  datasource:
+    url: jdbc:h2:mem:banco;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  h2:
+    console:
+      enabled: true
