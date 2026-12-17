@@ -34,6 +34,26 @@ En Windows usar `mvnw.cmd`.
 
 Para usar PostgreSQL: ejecutar `BaseDatos.sql` sobre una base `banco` y arrancar sin perfil. La conexión se configura con `DB_URL`, `DB_USERNAME` y `DB_PASSWORD`.
 
+### Con Docker
+
+`docker-compose.yml` levanta la API y PostgreSQL. La base se inicializa con `BaseDatos.sql`.
+
+```bash
+docker compose up --build    # iniciar
+docker compose down -v       # detener y borrar los datos
+```
+
+## Endpoints
+
+| Recurso | Operaciones |
+|---|---|
+| `/clientes` | `POST`, `GET`, `GET /{clienteId}`, `PUT`, `PATCH`, `DELETE` |
+| `/cuentas` | `POST`, `GET [?clienteId=]`, `GET /{numeroCuenta}`, `PUT`, `PATCH`, `DELETE` |
+| `/movimientos` | `POST`, `GET [?numeroCuenta=]`, `GET /{id}`, `PUT`, `DELETE` |
+| `/reportes` | `GET ?clienteId=mmontalvo&fecha=2022-02-01,2022-02-28` |
+
+En los movimientos, un valor positivo es un depósito y uno negativo es un retiro.
+
 ## Verificación con Postman
 
 Importar `postman/Banco.postman_collection.json` y ejecutar la colección en orden sobre una base vacía. Reproduce los casos de uso del enunciado y valida cada respuesta.
